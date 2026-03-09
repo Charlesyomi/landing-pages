@@ -1,0 +1,1757 @@
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>studio-pand — Creative Direction & Design</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@300;400;500&family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet" />
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #0e0c09;
+  --paper: #f5f0e8;
+  --paper-warm: #ede7d9;
+  --paper-mid: #d9d0bf;
+  --charcoal: #1c1a16;
+  --brown: #2e2720;
+  --gold: #b8955a;
+  --gold-light: #d4af72;
+  --gold-pale: #e8d5a8;
+  --rust: #8b3a1f;
+  --sage: #4a5e4f;
+  --slate: #3d4a5c;
+  --text: #1c1a16;
+  --text-mid: #5a5248;
+  --text-dim: #8a8070;
+  --white: #faf8f4;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--text);
+  font-family: 'Libre Baskerville', serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CURSOR */
+.cursor {
+  position: fixed; z-index: 9999;
+  width: 8px; height: 8px;
+  background: var(--ink);
+  border-radius: 50%;
+  pointer-events: none;
+  top: 0; left: 0;
+  transition: transform 0.08s, background 0.3s;
+}
+.cursor-follower {
+  position: fixed; z-index: 9998;
+  width: 32px; height: 32px;
+  border: 1px solid rgba(14,12,9,0.3);
+  border-radius: 50%;
+  pointer-events: none;
+  top: 0; left: 0;
+  transition: transform 0.18s ease, width 0.3s, height 0.3s, border-color 0.3s;
+}
+.cursor-label {
+  position: fixed; z-index: 9997;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--ink);
+  pointer-events: none;
+  top: 0; left: 0;
+  opacity: 0;
+  transition: opacity 0.2s;
+  white-space: nowrap;
+}
+
+/* GRAIN OVERLAY */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.045'/%3E%3C/svg%3E");
+  background-size: 256px;
+  pointer-events: none;
+  z-index: 1000;
+  mix-blend-mode: multiply;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--paper); }
+::-webkit-scrollbar-thumb { background: var(--gold); }
+
+/* ═══════════════════════════════════ NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 500;
+  padding: 28px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  mix-blend-mode: multiply;
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+}
+.nav-logo em { font-style: italic; font-weight: 400; color: var(--gold); }
+.nav-links { display: flex; gap: 44px; list-style: none; }
+.nav-links a {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  text-decoration: none;
+  transition: color 0.3s;
+  cursor: none;
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-counter {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--text-dim);
+}
+
+/* ═══════════════════════════════════ HERO */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  overflow: hidden;
+}
+.hero-left {
+  padding: 140px 80px 80px 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+  z-index: 2;
+}
+.hero-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeIn 1s 0.3s forwards;
+}
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(56px, 6vw, 96px);
+  font-weight: 900;
+  line-height: 1.0;
+  color: var(--ink);
+  letter-spacing: -2px;
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: fadeIn 1s 0.6s forwards;
+}
+.hero-title em {
+  display: block;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--gold);
+}
+.hero-desc {
+  font-size: 17px;
+  line-height: 1.9;
+  color: var(--text-mid);
+  max-width: 400px;
+  margin-bottom: 56px;
+  font-style: italic;
+  opacity: 0;
+  animation: fadeIn 1s 0.9s forwards;
+}
+.hero-stats {
+  display: flex;
+  gap: 48px;
+  opacity: 0;
+  animation: fadeIn 1s 1.2s forwards;
+}
+.stat-item {}
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+}
+.stat-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-top: 4px;
+}
+
+.hero-right {
+  position: relative;
+  overflow: hidden;
+}
+.hero-right-inner {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 2px;
+}
+.hero-thumb {
+  overflow: hidden;
+  position: relative;
+  cursor: none;
+}
+.hero-thumb-bg {
+  width: 100%; height: 100%;
+  transition: transform 0.8s cubic-bezier(0.16,1,0.3,1);
+  background-size: cover;
+  background-position: center;
+}
+.hero-thumb:hover .hero-thumb-bg { transform: scale(1.06); }
+.hero-thumb-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(14,12,9,0.5), transparent 60%);
+  display: flex;
+  align-items: flex-end;
+  padding: 24px;
+}
+.hero-thumb-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.8);
+}
+
+/* Decorative line */
+.hero-divider {
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--paper-mid), transparent);
+  z-index: 3;
+}
+
+/* ═══════════════════════════════════ MARQUEE */
+.marquee-section {
+  background: var(--ink);
+  padding: 18px 0;
+  overflow: hidden;
+  position: relative;
+  z-index: 2;
+}
+.marquee-track {
+  display: flex;
+  white-space: nowrap;
+  animation: marqueeScroll 20s linear infinite;
+}
+.marquee-item {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  font-style: italic;
+  color: rgba(245,240,232,0.25);
+  padding: 0 48px;
+  flex-shrink: 0;
+}
+.marquee-item.accent { color: var(--gold); }
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ═══════════════════════════════════ WORK SECTION */
+.work-section {
+  padding: 120px 60px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.work-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 80px;
+  border-bottom: 1px solid var(--paper-mid);
+  padding-bottom: 24px;
+}
+.work-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.work-count {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--text-dim);
+}
+
+/* PROJECT CARDS */
+.project-list { display: flex; flex-direction: column; gap: 0; }
+
+.project-row {
+  display: grid;
+  grid-template-columns: 80px 1fr 2fr auto;
+  align-items: center;
+  gap: 40px;
+  padding: 36px 0;
+  border-bottom: 1px solid var(--paper-mid);
+  cursor: none;
+  position: relative;
+  transition: background 0.3s;
+  overflow: hidden;
+}
+.project-row::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 0;
+  background: var(--paper-warm);
+  transition: width 0.5s cubic-bezier(0.16,1,0.3,1);
+  z-index: 0;
+}
+.project-row:hover::before { width: 100%; }
+.project-row > * { position: relative; z-index: 1; }
+
+.project-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--text-dim);
+}
+.project-meta {}
+.project-category {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+.project-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(22px, 2.5vw, 34px);
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+}
+.project-name em { font-style: italic; font-weight: 400; }
+.project-desc {
+  font-size: 15px;
+  font-style: italic;
+  color: var(--text-mid);
+  line-height: 1.7;
+  max-width: 500px;
+}
+.project-tags {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-end;
+}
+.tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  border: 1px solid var(--paper-mid);
+  padding: 4px 10px;
+  transition: border-color 0.3s, color 0.3s;
+}
+.project-row:hover .tag { border-color: var(--gold); color: var(--gold); }
+
+/* HOVER IMAGE */
+.project-hover-img {
+  position: fixed;
+  width: 320px;
+  height: 220px;
+  pointer-events: none;
+  z-index: 800;
+  opacity: 0;
+  transition: opacity 0.3s;
+  overflow: hidden;
+  border: 1px solid var(--paper-mid);
+  box-shadow: 24px 24px 0 var(--paper-warm), 0 20px 60px rgba(14,12,9,0.2);
+}
+.project-hover-img img, .project-hover-img .mock-preview {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ═══════════════════════════════════ FEATURED */
+.featured-section {
+  background: var(--charcoal);
+  padding: 120px 60px;
+  position: relative;
+  overflow: hidden;
+}
+.featured-section::before {
+  content: 'FEATURED';
+  position: absolute;
+  top: 60px; right: 60px;
+  font-family: 'Playfair Display', serif;
+  font-size: 120px;
+  font-style: italic;
+  font-weight: 900;
+  color: rgba(245,240,232,0.03);
+  letter-spacing: -4px;
+  pointer-events: none;
+}
+.featured-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.featured-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 24px;
+}
+.featured-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(40px, 5vw, 72px);
+  font-weight: 900;
+  line-height: 1.05;
+  color: var(--paper);
+  letter-spacing: -2px;
+  margin-bottom: 24px;
+}
+.featured-title em { font-style: italic; font-weight: 400; color: var(--gold); }
+.featured-subtitle {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.3);
+  margin-bottom: 32px;
+}
+.featured-desc {
+  font-size: 17px;
+  font-style: italic;
+  line-height: 1.9;
+  color: rgba(245,240,232,0.5);
+  margin-bottom: 48px;
+}
+.featured-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(184,149,90,0.3);
+  padding-bottom: 8px;
+  transition: border-color 0.3s, gap 0.3s;
+  cursor: none;
+}
+.featured-link:hover { border-color: var(--gold); gap: 24px; }
+
+.featured-visual {
+  position: relative;
+}
+.featured-frame {
+  width: 100%;
+  aspect-ratio: 4/3;
+  background: var(--brown);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(245,240,232,0.06);
+}
+.featured-canvas {
+  width: 100%; height: 100%;
+}
+.featured-caption {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 20px 24px;
+  background: linear-gradient(to top, rgba(10,8,5,0.8), transparent);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.featured-caption-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-style: italic;
+  color: var(--paper);
+}
+.featured-caption-depth {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--gold);
+}
+.featured-offset {
+  position: absolute;
+  top: -16px; right: -16px;
+  width: 100%; height: 100%;
+  border: 1px solid rgba(184,149,90,0.15);
+  z-index: -1;
+}
+
+/* ═══════════════════════════════════ ABOUT */
+.about-section {
+  padding: 120px 60px;
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 100px;
+  align-items: start;
+}
+.about-sidebar {
+  position: sticky;
+  top: 120px;
+}
+.about-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 24px;
+}
+.about-index { list-style: none; }
+.about-index li {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--paper-mid);
+  transition: color 0.2s;
+}
+.about-index li:hover { color: var(--ink); cursor: none; }
+
+.about-content {}
+.about-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(40px, 5vw, 68px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+  letter-spacing: -2px;
+  margin-bottom: 40px;
+}
+.about-title em { font-style: italic; font-weight: 400; color: var(--gold); }
+.about-body {
+  font-size: 19px;
+  line-height: 2;
+  color: var(--text-mid);
+  font-style: italic;
+  margin-bottom: 40px;
+}
+.about-body strong { font-style: normal; color: var(--text); font-weight: 400; }
+.about-skills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  margin-top: 60px;
+}
+.skill-block {
+  background: var(--paper-warm);
+  padding: 28px 24px;
+  border-left: 2px solid transparent;
+  transition: border-color 0.3s;
+  cursor: none;
+}
+.skill-block:hover { border-left-color: var(--gold); }
+.skill-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.skill-desc {
+  font-size: 13px;
+  font-style: italic;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+/* ═══════════════════════════════════ CONTACT */
+.contact-section {
+  background: var(--ink);
+  padding: 120px 60px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.contact-bg-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(80px, 15vw, 200px);
+  font-style: italic;
+  font-weight: 900;
+  color: rgba(245,240,232,0.03);
+  white-space: nowrap;
+  pointer-events: none;
+  letter-spacing: -4px;
+}
+.contact-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 24px;
+  position: relative;
+}
+.contact-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 8vw, 110px);
+  font-weight: 900;
+  color: var(--paper);
+  letter-spacing: -3px;
+  line-height: 0.95;
+  margin-bottom: 8px;
+  position: relative;
+}
+.contact-title em { font-style: italic; font-weight: 400; color: var(--gold); }
+.contact-sub {
+  font-size: 18px;
+  font-style: italic;
+  color: rgba(245,240,232,0.35);
+  margin-bottom: 60px;
+  position: relative;
+}
+.contact-email {
+  display: inline-block;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(20px, 3vw, 36px);
+  font-style: italic;
+  color: var(--gold-light);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(184,149,90,0.3);
+  padding-bottom: 8px;
+  transition: border-color 0.3s;
+  position: relative;
+  cursor: none;
+}
+.contact-email:hover { border-color: var(--gold-light); }
+
+/* ═══════════════════════════════════ FOOTER */
+footer {
+  background: var(--charcoal);
+  padding: 40px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(245,240,232,0.06);
+}
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--paper);
+}
+.footer-logo em { font-style: italic; font-weight: 400; color: var(--gold); }
+.footer-copy {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: rgba(245,240,232,0.2);
+}
+.footer-socials { display: flex; gap: 28px; }
+.footer-socials a {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.3);
+  text-decoration: none;
+  transition: color 0.3s;
+  cursor: none;
+}
+.footer-socials a:hover { color: var(--gold); }
+
+/* PROJECT MOCK PREVIEWS */
+.mock-abyssal {
+  background: radial-gradient(ellipse at 40% 40%, #061428, #020508);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Georgia', serif;
+  font-size: 28px;
+  font-style: italic;
+  color: rgba(0,229,255,0.5);
+  letter-spacing: 4px;
+}
+.mock-watch {
+  background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.watch-circle {
+  width: 100px; height: 100px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,220,100,0.4);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Georgia', serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: rgba(255,220,100,0.4);
+}
+.mock-default {
+  background: var(--paper-warm);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* SCROLL REVEAL */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 960px) {
+  nav { padding: 20px 24px; }
+  .nav-links { display: none; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .hero-left { padding: 120px 32px 80px; }
+  .work-section { padding: 80px 24px; }
+  .project-row { grid-template-columns: 1fr; gap: 12px; padding: 28px 0; }
+  .project-num { display: none; }
+  .featured-section { padding: 80px 24px; }
+  .featured-inner { grid-template-columns: 1fr; gap: 48px; }
+  .about-section { grid-template-columns: 1fr; padding: 80px 24px; }
+  .about-sidebar { display: none; }
+  .contact-section { padding: 80px 24px; }
+  footer { flex-direction: column; gap: 20px; text-align: center; padding: 32px 24px; }
+  .about-skills { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+<div class="cursor-label" id="cursorLabel">View</div>
+
+<!-- HOVER IMAGE -->
+<div class="project-hover-img" id="hoverImg">
+  <div class="mock-preview" id="hoverPreview"></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Studio <em>Pand</em></a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#featured">Featured</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-counter" id="navCounter">2025 — Creative Studio</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Selected Works — 2023 / 2025</p>
+    <h1 class="hero-title">
+      Crafting<br>
+      <em>extraordinary</em><br>
+      experiences
+    </h1>
+    <p class="hero-desc">
+      A creative studio at the intersection of luxury, technology, and narrative.
+      We design for those who demand the exceptional.
+    </p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">04</div>
+        <div class="stat-label">Projects</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Industries</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Ambition</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-inner">
+      <div class="hero-thumb" data-project="abyssal">
+        <div class="hero-thumb-bg" style="background: radial-gradient(ellipse at 40% 40%, #061428, #020508); display:flex; align-items:center; justify-content:center;">
+          <canvas id="heroCanvasSmall" width="600" height="300" style="width:100%;height:100%;"></canvas>
+        </div>
+        <div class="hero-thumb-overlay">
+          <span class="hero-thumb-label">Abyssal — Deep-Sea Submersible</span>
+        </div>
+      </div>
+      <div class="hero-thumb" data-project="watch">
+        <div class="hero-thumb-bg" style="background: linear-gradient(135deg, #f5efe0 0%, #e8d8b0 50%, #d4b870 100%); display:flex; align-items:center; justify-content:center;">
+          <canvas id="heroCanvasWatch" width="600" height="300" style="width:100%;height:100%;"></canvas>
+        </div>
+        <div class="hero-thumb-overlay">
+          <span class="hero-thumb-label">Aurum — Horological Atelier</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-divider"></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">Luxury Submersible</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">Horological Craft</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">Creative Direction</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">Bespoke Design</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">Luxury Submersible</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">Horological Craft</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">Creative Direction</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">Bespoke Design</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">Luxury Submersible</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">Horological Craft</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">Creative Direction</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">Bespoke Design</span>
+    <span class="marquee-item accent">✦</span>
+  </div>
+</div>
+
+<!-- WORK -->
+<section class="work-section" id="work">
+  <div class="work-header reveal">
+    <span class="work-title">Selected Work</span>
+    <span class="work-count">(04) Projects</span>
+  </div>
+
+  <div class="project-list">
+
+    <div class="project-row reveal" data-preview="luminary">
+  <div class="project-num">01</div>
+  <div class="project-meta">
+    <div class="project-category">Botanical / Luxury</div>
+    <div class="project-name">LUMINARY<br><em>Botanical Elixir Collection</em></div>
+  </div>
+  <div class="project-desc">
+    A refined collection of botanical elixirs crafted from rare plant extracts sourced across the globe.
+    Each formulation blends scientific precision with nature’s purity, transforming everyday care into a 
+    quiet ritual of devotion. Radiant, restorative, and intentionally composed for those who value both 
+    wellness and luxury.
+  </div>
+  <div class="project-tags">
+    <span class="tag">Product Experience</span>
+    <span class="tag">Botanical Formulation</span>
+    <span class="tag">2025</span>
+  </div>
+</div>
+
+    <!-- Project 01 -->
+    <div class="project-row reveal" data-preview="abyssal">
+      <div class="project-num">02</div>
+      <div class="project-meta">
+        <div class="project-category">Maritime / Luxury</div>
+        <div class="project-name">ABYSSAL<br><em>Deep-Sea Submersible</em></div>
+      </div>
+      <div class="project-desc">
+        A personal submarine for ultra-high-net-worth individuals. Full-ocean-depth rated, 
+        bioluminescent attraction system, 360° panoramic viewport. The last frontier of exploration, 
+        reimagined as the art of living. Certified to 11,034 metres.
+      </div>
+      <div class="project-tags">
+        <span class="tag">Product Design</span>
+        <span class="tag">Web Experience</span>
+        <span class="tag">2025</span>
+      </div>
+    </div>
+
+    <!-- Project 02 -->
+    <div class="project-row reveal" data-preview="watch" style="transition-delay:0.1s">
+      <div class="project-num">03</div>
+      <div class="project-meta">
+        <div class="project-category">Horology / Retail</div>
+        <div class="project-name">AURUM<br><em>Horological Atelier</em></div>
+      </div>
+      <div class="project-desc">
+        An e-commerce experience worthy of the world's rarest timepieces. 
+        Editorial luxury meets precision engineering. Each watch presented 
+        as a singular object of desire — its movement, its heritage, its soul.
+      </div>
+      <div class="project-tags">
+        <span class="tag">E-Commerce</span>
+        <span class="tag">Art Direction</span>
+        <span class="tag">2024</span>
+      </div>
+    </div>
+
+    <!-- Project 03 -->
+    <div class="project-row reveal" data-preview="fragrance" style="transition-delay:0.2s">
+      <div class="project-num">04</div>
+      <div class="project-meta">
+        <div class="project-category">Fragrance / Sensory</div>
+        <div class="project-name">ÉCLAT<br><em>Maison de Parfum</em></div>
+      </div>
+      <div class="project-desc">
+        Where scent becomes architecture. A fragrance house brand experience 
+        built around the synesthetic relationship between smell, memory, and space. 
+        Every note translated into visual language.
+      </div>
+      <div class="project-tags">
+        <span class="tag">Brand Identity</span>
+        <span class="tag">Motion Design</span>
+        <span class="tag">2024</span>
+      </div>
+    </div>
+
+    <!-- Project 04 -->
+    <div class="project-row reveal" data-preview="estate" style="transition-delay:0.3s">
+      <div class="project-num">05</div>
+      <div class="project-meta">
+        <div class="project-category">Real Estate / Private</div>
+        <div class="project-name">MERIDIAN<br><em>Private Residences</em></div>
+      </div>
+      <div class="project-desc">
+        Ultra-prime residential properties presented as cultural artefacts. 
+        Architecture, provenance, and lifestyle woven into a single 
+        immersive narrative for discerning buyers who collect spaces, not homes.
+      </div>
+      <div class="project-tags">
+        <span class="tag">Real Estate</span>
+        <span class="tag">Narrative Design</span>
+        <span class="tag">2023</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FEATURED -->
+<section class="featured-section" id="featured">
+  <div class="featured-inner">
+    <div class="reveal">
+      <div class="featured-label">Signature Collection</div>
+
+      <h2 class="featured-title">
+        LUMINARY<br><em>Botanical</em><br>Elixirs
+      </h2>
+
+      <div class="featured-subtitle">
+        Rare Botanical Extracts · Advanced Formulation · 2025
+      </div>
+
+      <p class="featured-desc">
+        Formulated from rare botanical extracts gathered across the world,
+        LUMINARY transforms the everyday ritual of care into an act of
+        quiet devotion. Each composition unites modern scientific
+        formulation with nature’s most precious ingredients—where purity
+        meets luxury and wellness becomes an experience.
+      </p>
+
+      <div style="display:flex; gap:16px; flex-wrap:wrap; margin-bottom:48px;">
+
+        <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(245,240,232,0.3);border:1px solid rgba(245,240,232,0.1);padding:6px 14px;">
+          Rare Botanical Extracts
+        </span>
+
+        <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(245,240,232,0.3);border:1px solid rgba(245,240,232,0.1);padding:6px 14px;">
+          Scientific Formulation
+        </span>
+
+        <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(245,240,232,0.3);border:1px solid rgba(245,240,232,0.1);padding:6px 14px;">
+          Ritual Luxury
+        </span>
+
+      </div>
+
+      <a href="luminary.html" class="featured-link" target="_blank">
+        Discover the Collection <span>→</span>
+      </a>
+
+    </div>
+
+    <div class="featured-visual reveal" style="transition-delay:0.2s">
+      <div class="featured-offset"></div>
+
+      <div class="featured-frame">
+
+        <canvas id="featuredCanvasLuminary" width="600" height="450"></canvas>
+
+        <div class="featured-caption">
+          <span class="featured-caption-title">Luminary · Botanical Series</span>
+          <span class="featured-caption-depth">Key Notes: Vetiver · Rose · Amber</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="featured-section" id="featured">
+  <div class="featured-inner">
+    <div class="reveal">
+      <div class="featured-label">Featured Project</div>
+      <h2 class="featured-title">ABYSSAL<br><em>Personal</em><br>Submersible</h2>
+      <div class="featured-subtitle">↓ 11,034m · Bergen, Norway · 2025</div>
+      <p class="featured-desc">
+        The most ambitious project in our portfolio. Where engineering becomes 
+        poetry and the deepest ocean becomes a private sanctuary. 
+        Twelve vessels per annum, each commissioned to order.
+      </p>
+      <div style="display:flex; gap:16px; flex-wrap:wrap; margin-bottom:48px;">
+        <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(245,240,232,0.3);border:1px solid rgba(245,240,232,0.1);padding:6px 14px;">Full Ocean Depth</span>
+        <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(245,240,232,0.3);border:1px solid rgba(245,240,232,0.1);padding:6px 14px;">From $4.8M</span>
+        <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(245,240,232,0.3);border:1px solid rgba(245,240,232,0.1);padding:6px 14px;">DNV Certified</span>
+      </div>
+      <a href="submersible.html" class="featured-link" target="_blank">
+        View the Project <span>→</span>
+      </a>
+    </div>
+    <div class="featured-visual reveal" style="transition-delay:0.2s">
+      <div class="featured-offset"></div>
+      <div class="featured-frame">
+        <canvas id="featuredCanvasAbyssal" width="600" height="450"></canvas>
+        <div class="featured-caption">
+          <span class="featured-caption-title">Abyssal · Hadal Class</span>
+          <span class="featured-caption-depth">Depth: 4,230m</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="featured-section" id="featured">
+  <div class="featured-inner">
+    <div class="reveal">
+      <div class="featured-label">Horology / Retail</div>
+      <h2 class="featured-title">AURUM<br><em>Horological</em><br>Atelier</h2>
+      <div class="featured-subtitle">↓ Calibre 89 · Geneva, Switzerland · 2026</div>
+      <p class="featured-desc">
+        An e-commerce experience worthy of the world's rarest timepieces. Editorial luxury meets precision engineering. Each watch presented as a singular object of desire — its movement, its heritage, its soul.
+      </p>
+      <div style="display:flex; gap:16px; flex-wrap:wrap; margin-bottom:48px;">
+        <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(212,175,55,0.6);border:1px solid rgba(212,175,55,0.2);padding:6px 14px;">Bespoke E-Commerce</span>
+        <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(212,175,55,0.6);border:1px solid rgba(212,175,55,0.2);padding:6px 14px;">WebGL Rendering</span>
+        <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(212,175,55,0.6);border:1px solid rgba(212,175,55,0.2);padding:6px 14px;">Editorial UI</span>
+      </div>
+      <a href="aurum.html" class="featured-link" target="_blank">
+        View the Project <span>→</span>
+      </a>
+    </div>
+    <div class="featured-visual reveal" style="transition-delay:0.2s">
+      <div class="featured-offset"></div>
+      <div class="featured-frame">
+        <canvas id="featuredCanvasAurum" width="600" height="450"></canvas>
+        <div class="featured-caption">
+          <span class="featured-caption-title">Aurum · Grand Complication</span>
+          <span class="featured-caption-depth">Frequency: 28,800 vph</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="featured-section" id="featured">
+  <div class="featured-inner">
+    <div class="reveal">
+      <div class="featured-label">Signature Fragrance</div>
+      <h2 class="featured-title">ÉCLAT<br><em>Lumière</em><br>Parfum</h2>
+      <div class="featured-subtitle">↓ Paris Atelier · Limited Edition · 2025</div>
+      <p class="featured-desc">
+        The most evocative composition in our collection. Where scent becomes 
+        light, geometry, and memory—captured in dark glass and liquid gold. 
+        Each bottle is an intimate experience, crafted slowly for those who 
+        understand fragrance as art rather than adornment.
+      </p>
+      <div style="display:flex; gap:16px; flex-wrap:wrap; margin-bottom:48px;">
+        <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(245,240,232,0.3);border:1px solid rgba(245,240,232,0.1);padding:6px 14px;">Synesthetic Composition</span>
+        <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(245,240,232,0.3);border:1px solid rgba(245,240,232,0.1);padding:6px 14px;">Extrait de Parfum</span>
+        <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(245,240,232,0.3);border:1px solid rgba(245,240,232,0.1);padding:6px 14px;">Handcrafted Flacon</span>
+      </div>
+      <a href="eclat.html" class="featured-link" target="_blank">
+        Discover the Fragrance <span>→</span>
+      </a>
+    </div>
+    <div class="featured-visual reveal" style="transition-delay:0.2s">
+      <div class="featured-offset"></div>
+      <div class="featured-frame">
+        <canvas id="featuredCanvasEclat" width="600" height="450"></canvas>
+        <div class="featured-caption">
+          <span class="featured-caption-title">Éclat · Lumière Edition</span>
+          <span class="featured-caption-depth">Notes: Amber · Iris · Gold Resin</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="featured-section" id="featured">
+  <div class="featured-inner">
+    <div class="reveal">
+      <div class="featured-label">Real Estate / Private</div>
+      <h2 class="featured-title">MERIDIAN<br><em>Private</em><br>Residences</h2>
+      <div class="featured-subtitle">↓ Penthouse 01 · Manhattan, NY · 2026</div>
+      <p class="featured-desc">
+        Ultra-prime residential properties presented as cultural artefacts. Architecture, provenance, and lifestyle woven into a single immersive narrative for discerning buyers who collect spaces, not homes.
+      </p>
+      <div style="display:flex; gap:16px; flex-wrap:wrap; margin-bottom:48px;">
+        <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(235,213,179,0.5);border:1px solid rgba(235,213,179,0.2);padding:6px 14px;">By Invitation Only</span>
+        <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(235,213,179,0.5);border:1px solid rgba(235,213,179,0.2);padding:6px 14px;">Bespoke Interiors</span>
+        <span style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(235,213,179,0.5);border:1px solid rgba(235,213,179,0.2);padding:6px 14px;">Architectural Artefact</span>
+      </div>
+      <a href="meridian.html" class="featured-link" target="_blank" style="color:#ebd5b3;">
+        Enter the Residence <span>→</span>
+      </a>
+    </div>
+    <div class="featured-visual reveal" style="transition-delay:0.2s">
+      <div class="featured-offset"></div>
+      <div class="featured-frame">
+        <canvas id="featuredCanvasMeridian" width="600" height="450"></canvas>
+        <div class="featured-caption">
+          <span class="featured-caption-title">Meridian · The Crown</span>
+          <span class="featured-caption-depth" style="color:#ebd5b3;">Elevation: 1,420 ft</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-sidebar reveal">
+    <div class="about-label">Index</div>
+    <ul class="about-index">
+      <li>Philosophy</li>
+      <li>Process</li>
+      <li>Disciplines</li>
+      <li>Clients</li>
+    </ul>
+  </div>
+  <div class="about-content reveal" style="transition-delay:0.15s">
+    <h2 class="about-title">We design for those<br>who <em>refuse</em> the ordinary</h2>
+    <p class="about-body">
+      studio-pand is a creative direction practice operating at the intersection of <strong>luxury, technology, and narrative.</strong> We partner with the world's most discerning brands to create digital experiences that match the ambition of their physical products.
+    </p>
+    <p class="about-body">
+      Every project begins with a single question: <strong>what should this feel like?</strong> Not what it should look like — what it should feel like. That answer becomes the lodestone for every typographic choice, every frame of animation, every line of code.
+    </p>
+    <div class="about-skills">
+      <div class="skill-block">
+        <div class="skill-name">Creative Direction</div>
+        <div class="skill-desc">Vision, narrative, the invisible thread that makes everything cohere.</div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">Digital Design</div>
+        <div class="skill-desc">Interfaces that feel as refined as the products they represent.</div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">Motion & Interaction</div>
+        <div class="skill-desc">Time as a design material. Movement as meaning.</div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-name">Brand Identity</div>
+        <div class="skill-desc">The whole system: marks, voice, colour, typography, world.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-bg-text">Let's work</div>
+  <div class="contact-label reveal">New Enquiries</div>
+  <h2 class="contact-title reveal" style="transition-delay:0.1s">
+    Let's make<br><em>something</em><br>remarkable
+  </h2>
+  <p class="contact-sub reveal" style="transition-delay:0.2s">We take on three to four new projects per year.</p>
+  <a href="mailto:yomiadesoba@gmail.com" class="contact-email reveal" style="transition-delay:0.3s">
+    hello@studio-pand.com
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Studio <em>Atelier</em></div>
+  <div class="footer-copy">© 2025 studio-pand · All rights reserved</div>
+  <div class="footer-socials">
+    <a href="#">Instagram</a>
+    <a href="#">LinkedIn</a>
+    <a href="#">Dribbble</a>
+  </div>
+</footer>
+
+<script>
+// ═══════════ CURSOR
+const cursor = document.getElementById('cursor');
+const follower = document.getElementById('cursorFollower');
+const label = document.getElementById('cursorLabel');
+let mx = 0, my = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.transform = `translate(${mx-4}px, ${my-4}px)`;
+  follower.style.transform = `translate(${mx-16}px, ${my-16}px)`;
+  label.style.transform = `translate(${mx+20}px, ${my-8}px)`;
+});
+
+// Hover states
+document.querySelectorAll('.project-row, .featured-link, a, button, .skill-block').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    follower.style.width = '56px';
+    follower.style.height = '56px';
+    follower.style.borderColor = 'rgba(184,149,90,0.6)';
+    cursor.style.background = '#b8955a';
+  });
+  el.addEventListener('mouseleave', () => {
+    follower.style.width = '32px';
+    follower.style.height = '32px';
+    follower.style.borderColor = 'rgba(14,12,9,0.3)';
+    cursor.style.background = '#0e0c09';
+  });
+});
+
+// ═══════════ HOVER IMAGE
+const hoverImg = document.getElementById('hoverImg');
+const hoverPreview = document.getElementById('hoverPreview');
+
+const previewColors = {
+    luminary: {
+  bg: 'radial-gradient(ellipse at 40% 40%, #1a2216, #060806)',
+  text: 'LUMINARY',
+  color: 'rgba(212,175,55,0.65)',
+  dark: true
+},
+  abyssal: { bg: 'radial-gradient(ellipse at 40% 40%, #061428, #020508)', text: 'ABYSSAL', color: 'rgba(0,229,255,0.6)', dark: true },
+  watch: { bg: 'linear-gradient(135deg, #1a1208, #2d2010)', text: 'AURUM', color: 'rgba(200,160,80,0.8)', dark: true },
+  fragrance: { bg: 'linear-gradient(135deg, #f0e8d8, #d4c8b0)', text: 'ÉCLAT', color: 'rgba(60,40,20,0.4)', dark: false },
+  estate: { bg: 'linear-gradient(135deg, #1c2028, #2c3040)', text: 'MERIDIAN', color: 'rgba(180,200,220,0.6)', dark: true },
+};
+
+document.querySelectorAll('.project-row').forEach(row => {
+  const key = row.dataset.preview;
+  row.addEventListener('mouseenter', (e) => {
+    const p = previewColors[key];
+    if (!p) return;
+    hoverPreview.style.background = p.bg;
+    hoverPreview.style.display = 'flex';
+    hoverPreview.style.alignItems = 'center';
+    hoverPreview.style.justifyContent = 'center';
+    hoverPreview.style.fontFamily = "'Playfair Display', serif";
+    hoverPreview.style.fontSize = '28px';
+    hoverPreview.style.fontStyle = 'italic';
+    hoverPreview.style.color = p.color;
+    hoverPreview.style.letterSpacing = '6px';
+    hoverPreview.textContent = p.text;
+    hoverImg.style.opacity = '1';
+  });
+  row.addEventListener('mouseleave', () => { hoverImg.style.opacity = '0'; });
+  row.addEventListener('mousemove', (e) => {
+    hoverImg.style.transform = `translate(${e.clientX + 24}px, ${e.clientY - 110}px)`;
+  });
+});
+
+// ═══════════ HERO CANVAS — OCEAN
+const hc = document.getElementById('heroCanvasSmall');
+if (hc) {
+  const hctx = hc.getContext('2d');
+  const pts = [];
+  for (let i = 0; i < 20; i++) {
+    pts.push({ x: Math.random()*600, y: Math.random()*300, vy: -(Math.random()*0.3+0.1), r: Math.random()*2+0.5, p: Math.random()*Math.PI*2 });
+  }
+  function drawHero() {
+    hctx.fillStyle = 'rgba(2,5,15,0.2)';
+    hctx.fillRect(0,0,600,300);
+    pts.forEach(p => {
+      p.y += p.vy; p.p += 0.02;
+      if (p.y < 0) { p.y = 300; p.x = Math.random()*600; }
+      const a = (Math.sin(p.p)*0.4+0.6)*0.6;
+      hctx.fillStyle = `rgba(0,229,255,${a})`;
+      hctx.beginPath();
+      hctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+      hctx.fill();
+    });
+    requestAnimationFrame(drawHero);
+  }
+  drawHero();
+}
+
+// ═══════════ HERO CANVAS — WATCH FACE
+const wc = document.getElementById('heroCanvasWatch');
+if (wc) {
+  const wctx = wc.getContext('2d');
+  let wt = 0;
+  function drawWatch() {
+    wctx.clearRect(0,0,600,300);
+    const cx = 300, cy = 150, r = 90;
+    // dial
+    const g = wctx.createRadialGradient(cx-20, cy-20, 5, cx, cy, r);
+    g.addColorStop(0, '#f0e8d0');
+    g.addColorStop(1, '#c8b880');
+    wctx.fillStyle = g;
+    wctx.beginPath();
+    wctx.arc(cx, cy, r, 0, Math.PI*2);
+    wctx.fill();
+    // outer ring
+    wctx.strokeStyle = 'rgba(120,90,30,0.6)';
+    wctx.lineWidth = 2;
+    wctx.beginPath();
+    wctx.arc(cx, cy, r+4, 0, Math.PI*2);
+    wctx.stroke();
+    // hour markers
+    for (let i = 0; i < 12; i++) {
+      const a = (i/12)*Math.PI*2 - Math.PI/2;
+      const x1 = cx + Math.cos(a)*(r-10), y1 = cy + Math.sin(a)*(r-10);
+      const x2 = cx + Math.cos(a)*(r-18), y2 = cy + Math.sin(a)*(r-18);
+      wctx.strokeStyle = 'rgba(80,60,20,0.8)';
+      wctx.lineWidth = i%3===0 ? 2.5 : 1;
+      wctx.beginPath();
+      wctx.moveTo(x1,y1); wctx.lineTo(x2,y2);
+      wctx.stroke();
+    }
+    // hands
+    const now = new Date();
+    const sec = now.getSeconds() + now.getMilliseconds()/1000;
+    const min = now.getMinutes() + sec/60;
+    const hr = (now.getHours()%12) + min/60;
+    // hour
+    const ha = (hr/12)*Math.PI*2 - Math.PI/2;
+    wctx.strokeStyle = 'rgba(40,25,5,0.9)'; wctx.lineWidth = 4; wctx.lineCap = 'round';
+    wctx.beginPath();
+    wctx.moveTo(cx - Math.cos(ha)*10, cy - Math.sin(ha)*10);
+    wctx.lineTo(cx + Math.cos(ha)*55, cy + Math.sin(ha)*55);
+    wctx.stroke();
+    // minute
+    const ma = (min/60)*Math.PI*2 - Math.PI/2;
+    wctx.lineWidth = 2.5;
+    wctx.beginPath();
+    wctx.moveTo(cx - Math.cos(ma)*12, cy - Math.sin(ma)*12);
+    wctx.lineTo(cx + Math.cos(ma)*72, cy + Math.sin(ma)*72);
+    wctx.stroke();
+    // second
+    const sa = (sec/60)*Math.PI*2 - Math.PI/2;
+    wctx.strokeStyle = 'rgba(160,30,20,0.9)'; wctx.lineWidth = 1;
+    wctx.beginPath();
+    wctx.moveTo(cx - Math.cos(sa)*18, cy - Math.sin(sa)*18);
+    wctx.lineTo(cx + Math.cos(sa)*78, cy + Math.sin(sa)*78);
+    wctx.stroke();
+    // center dot
+    wctx.fillStyle = 'rgba(40,25,5,0.9)';
+    wctx.beginPath(); wctx.arc(cx, cy, 4, 0, Math.PI*2); wctx.fill();
+    wt++;
+    requestAnimationFrame(drawWatch);
+  }
+  drawWatch();
+}
+
+// ═══════════ FEATURED CANVAS
+const fca = document.getElementById('featuredCanvasAbyssal');
+if (fca) {
+  const fctx = fca.getContext('2d');
+  const fcreatures = [];
+  for (let i = 0; i < 10; i++) {
+    fcreatures.push({
+      x: Math.random()*600, y: Math.random()*450,
+      vx: (Math.random()-.5)*0.4, vy: (Math.random()-.5)*0.2,
+      r: Math.random()*3+1, p: Math.random()*Math.PI*2, ps: Math.random()*0.015+0.008,
+      c: Math.random() > 0.5 ? '0,229,255' : '127,255,154'
+    });
+  }
+  const fparticles = [];
+  for (let i = 0; i < 40; i++) {
+    fparticles.push({ x: Math.random()*600, y: Math.random()*450, vy: -(Math.random()*0.3+0.1), r: Math.random()*1.5+0.3, p: Math.random()*Math.PI*2 });
+  }
+  function drawFeatured() {
+    fctx.fillStyle = 'rgba(2,5,15,0.15)';
+    fctx.fillRect(0,0,600,450);
+    fparticles.forEach(p => {
+      p.y += p.vy; p.p += 0.025;
+      if (p.y < 0) { p.y = 450; p.x = Math.random()*600; }
+      const a = (Math.sin(p.p)*0.4+0.6)*0.45;
+      fctx.fillStyle = `rgba(0,229,255,${a})`;
+      fctx.beginPath(); fctx.arc(p.x, p.y, p.r, 0, Math.PI*2); fctx.fill();
+    });
+    fcreatures.forEach(c => {
+      c.x += c.vx; c.y += c.vy; c.p += c.ps;
+      if (c.x < 0) c.x = 600;
+      if (c.x > 600) c.x = 0;
+      if (c.y < 0) c.y = 450;
+      if (c.y > 450) c.y = 0;
+      const g2 = Math.sin(c.p)*0.5+0.5;
+      const rg = fctx.createRadialGradient(c.x,c.y,0,c.x,c.y,c.r*8);
+      rg.addColorStop(0, `rgba(${c.c},${0.7*g2})`);
+      rg.addColorStop(1, 'transparent');
+      fctx.fillStyle = rg;
+      fctx.beginPath(); fctx.arc(c.x, c.y, c.r*8, 0, Math.PI*2); fctx.fill();
+    });
+    requestAnimationFrame(drawFeatured);
+  }
+  drawFeatured();
+}
+
+// ═══════════ ÉCLAT FEATURED CANVAS
+const fce = document.getElementById('featuredCanvasEclat');
+
+if (fce) {
+  const ctx = fce.getContext('2d');
+
+  const W = fce.width;
+  const H = fce.height;
+
+  const particles = [];
+
+  for (let i = 0; i < 120; i++) {
+    particles.push({
+      x: W/2,
+      y: H/2,
+      angle: Math.random() * Math.PI * 2,
+      speed: Math.random() * 0.5 + 0.1,
+      radius: Math.random() * 2 + 0.5,
+      life: Math.random() * 200 + 100,
+      glow: Math.random() * Math.PI * 2
+    });
+  }
+
+  function draw() {
+
+    ctx.fillStyle = "rgba(5,5,7,0.08)";
+    ctx.fillRect(0,0,W,H);
+
+    particles.forEach(p => {
+
+      p.x += Math.cos(p.angle) * p.speed;
+      p.y += Math.sin(p.angle) * p.speed;
+
+      p.life--;
+      p.glow += 0.03;
+
+      if (p.life <= 0) {
+        p.x = W/2;
+        p.y = H/2;
+        p.angle = Math.random() * Math.PI * 2;
+        p.speed = Math.random() * 0.5 + 0.1;
+        p.life = Math.random() * 200 + 100;
+      }
+
+      const alpha = (Math.sin(p.glow) * 0.4 + 0.6) * 0.8;
+
+      const gradient = ctx.createRadialGradient(
+        p.x, p.y, 0,
+        p.x, p.y, p.radius * 8
+      );
+
+      gradient.addColorStop(0, `rgba(255,215,120,${alpha})`);
+      gradient.addColorStop(1, `rgba(255,215,120,0)`);
+
+      ctx.fillStyle = gradient;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.radius * 8, 0, Math.PI * 2);
+      ctx.fill();
+
+    });
+
+    requestAnimationFrame(draw);
+  }
+
+  draw();
+}
+
+// ═══════════ LUMINARY FEATURED CANVAS
+
+const fcl = document.getElementById('featuredCanvasLuminary');
+
+if (fcl) {
+
+  const ctx = fcl.getContext('2d');
+
+  const particles = [];
+
+  for (let i = 0; i < 80; i++) {
+    particles.push({
+      x: Math.random()*600,
+      y: Math.random()*450,
+      vx: (Math.random()-0.5)*0.2,
+      vy: (Math.random()-0.5)*0.2,
+      r: Math.random()*2 + 0.5,
+      p: Math.random()*Math.PI*2,
+      ps: Math.random()*0.02 + 0.01
+    });
+  }
+
+  function drawFeatured(){
+
+    ctx.fillStyle = 'rgba(10,12,8,0.12)';
+    ctx.fillRect(0,0,600,450);
+
+    particles.forEach(p => {
+
+      p.x += p.vx;
+      p.y += p.vy;
+      p.p += p.ps;
+
+      if(p.x < 0) p.x = 600;
+      if(p.x > 600) p.x = 0;
+      if(p.y < 0) p.y = 450;
+      if(p.y > 450) p.y = 0;
+
+      const glow = Math.sin(p.p)*0.5 + 0.5;
+
+      const grad = ctx.createRadialGradient(
+        p.x,p.y,0,
+        p.x,p.y,p.r*10
+      );
+
+      grad.addColorStop(0, `rgba(212,175,55,${0.6*glow})`);
+      grad.addColorStop(1,'transparent');
+
+      ctx.fillStyle = grad;
+
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r*10,0,Math.PI*2);
+      ctx.fill();
+
+    });
+
+    requestAnimationFrame(drawFeatured);
+
+  }
+
+  drawFeatured();
+
+}
+
+// =═══════════ FEATURED CANVAS — AURUM
+
+const fcau = document.getElementById('featuredCanvasAurum');
+if (fcau) {
+  const fctx = fcau.getContext('2d');
+  let frame = 0;
+
+  // Define abstract mechanical tracks (gears/bezels)
+  const mechanisms = [
+    { r: 160, speed: 0.002, dash: [2, 6], width: 1, color: 'rgba(212, 175, 55, 0.3)' },   // Outer gold track
+    { r: 120, speed: -0.005, dash: [15, 20], width: 2, color: 'rgba(245, 240, 232, 0.2)' }, // Silver inner gear
+    { r: 80, speed: 0.01, dash: [4, 8], width: 1.5, color: 'rgba(212, 175, 55, 0.5)' },    // Mid gold gear
+    { r: 35, speed: -0.03, dash: [1, 3], width: 1, color: 'rgba(245, 240, 232, 0.4)' }     // Fast center pinion
+  ];
+
+  // Orbiting "jewels" (synthetic rubies used in watch movements) and gold dust
+  const jewels = [];
+  for (let i = 0; i < 25; i++) {
+    jewels.push({
+      angle: Math.random() * Math.PI * 2,
+      dist: Math.random() * 180,
+      speed: (Math.random() - 0.5) * 0.015,
+      size: Math.random() * 1.5 + 0.5,
+      color: Math.random() > 0.85 ? 'rgba(220, 20, 60, 0.7)' : 'rgba(212, 175, 55, 0.5)' // Ruby red or gold
+    });
+  }
+
+  function drawAurum() {
+    // Deep, rich background (almost black with a hint of warm grey)
+    fctx.fillStyle = 'rgba(10, 10, 11, 0.2)';
+    fctx.fillRect(0, 0, 600, 450);
+
+    const cx = 300;
+    const cy = 225;
+
+    // 1. Draw smooth sweeping seconds hand (Grand Seiko Spring Drive style)
+    const sweepAngle = frame * 0.02;
+    fctx.save();
+    fctx.translate(cx, cy);
+    fctx.rotate(sweepAngle);
+    fctx.beginPath();
+    fctx.moveTo(0, 20); // Counterbalance
+    fctx.lineTo(0, -180); // Tip
+    fctx.strokeStyle = 'rgba(212, 175, 55, 0.8)';
+    fctx.lineWidth = 1;
+    fctx.stroke();
+    fctx.restore();
+
+    // 2. Draw rotating mechanical tracks
+    mechanisms.forEach(m => {
+      fctx.save();
+      fctx.translate(cx, cy);
+      fctx.rotate(frame * m.speed);
+      fctx.beginPath();
+      fctx.arc(0, 0, m.r, 0, Math.PI * 2);
+      fctx.setLineDash(m.dash);
+      fctx.strokeStyle = m.color;
+      fctx.lineWidth = m.width;
+      fctx.stroke();
+      fctx.restore();
+    });
+
+    // 3. Draw orbiting jewels/dust locked to specific circular paths
+    jewels.forEach(j => {
+      j.angle += j.speed;
+      const jx = cx + Math.cos(j.angle) * j.dist;
+      const jy = cy + Math.sin(j.angle) * j.dist;
+      
+      fctx.beginPath();
+      fctx.arc(jx, jy, j.size, 0, Math.PI * 2);
+      fctx.fillStyle = j.color;
+      fctx.fill();
+    });
+
+    // 4. Center pivot jewel
+    fctx.beginPath();
+    fctx.arc(cx, cy, 3, 0, Math.PI * 2);
+    fctx.fillStyle = 'rgba(220, 20, 60, 0.8)'; // Red ruby center
+    fctx.fill();
+
+    frame++;
+    requestAnimationFrame(drawAurum);
+  }
+  drawAurum();
+}
+// ═══════════ FEATURED CANVAS — MERIDIAN
+const fcm = document.getElementById('featuredCanvasMeridian');
+if (fcm) {
+  const fctx = fcm.getContext('2d');
+  
+  // Ambient light motes (dust in sunlight)
+  const motes = [];
+  for (let i = 0; i < 45; i++) {
+    motes.push({
+      x: Math.random() * 600,
+      y: Math.random() * 450,
+      vx: (Math.random() - 0.5) * 0.15,
+      vy: -Math.random() * 0.25 - 0.05,
+      r: Math.random() * 1.5 + 0.5,
+      alpha: Math.random() * 0.6 + 0.1
+    });
+  }
+
+  // Architectural drafting lines mapping out the "space"
+  const gridLines = [
+    { x: 150, speed: 0.04 },
+    { x: 450, speed: 0.02 },
+    { x: 550, speed: 0.06 },
+    { y: 100, speed: -0.03 },
+    { y: 380, speed: -0.02 }
+  ];
+
+  function drawMeridian() {
+    // Deep, warm charcoal background
+    fctx.fillStyle = 'rgba(18, 17, 16, 0.15)';
+    fctx.fillRect(0, 0, 600, 450);
+
+    // Render moving architectural grid lines
+    fctx.strokeStyle = 'rgba(235, 213, 179, 0.06)'; // Soft muted gold/champagne
+    fctx.lineWidth = 1;
+    gridLines.forEach(l => {
+      fctx.beginPath();
+      if (l.x !== undefined) {
+         l.x += l.speed;
+         if (l.x > 600) l.x = 0;
+         fctx.moveTo(l.x, 0);
+         fctx.lineTo(l.x, 450);
+      } else {
+         l.y += l.speed;
+         if (l.y < 0) l.y = 450;
+         fctx.moveTo(0, l.y);
+         fctx.lineTo(600, l.y);
+      }
+      fctx.stroke();
+    });
+
+    // Render drifting light motes
+    motes.forEach(m => {
+       m.x += m.vx;
+       m.y += m.vy;
+       // Reset position when floating out of frame
+       if (m.y < 0) { m.y = 450; m.x = Math.random() * 600; }
+       if (m.x < 0) m.x = 600;
+       if (m.x > 600) m.x = 0;
+
+       fctx.beginPath();
+       fctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+       fctx.fillStyle = `rgba(235, 213, 179, ${m.alpha})`;
+       fctx.fill();
+    });
+
+    // Cast a subtle, warm volumetric light gradient from the top right
+    const light = fctx.createRadialGradient(600, 0, 50, 600, 0, 450);
+    light.addColorStop(0, 'rgba(235, 213, 179, 0.08)');
+    light.addColorStop(1, 'rgba(18, 17, 16, 0)');
+    fctx.fillStyle = light;
+    fctx.fillRect(0, 0, 600, 450);
+
+    requestAnimationFrame(drawMeridian);
+  }
+  
+  drawMeridian();
+}
+// ═══════════ SCROLL REVEAL
+const reveals = document.querySelectorAll('.reveal');
+const ro = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(r => ro.observe(r));
+</script>
+</body>
+</html>

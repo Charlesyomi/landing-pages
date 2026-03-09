@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUMINARY — Premium Skincare Redefined</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Syncopate:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ink: #0a0a08;
+    --bone: #f5f0e8;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --mist: #b8b0a2;
+    --warm-white: #faf7f2;
+    --deep: #141410;
+    --accent: #8b6914;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--bone);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ── CUSTOM CURSOR ── */
+  .cursor {
+    position: fixed;
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease, opacity 0.3s;
+    mix-blend-mode: screen;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,168,76,0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.18s ease;
+    mix-blend-mode: screen;
+  }
+  body:hover .cursor { opacity: 1; }
+
+  /* ── GRAIN OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.35;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 500;
+    padding: 28px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(to bottom, rgba(10,10,8,0.95), transparent);
+    animation: fadeDown 1.2s ease forwards;
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .nav-logo {
+    font-family: 'Syncopate', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+  }
+  .nav-links {
+    display: flex;
+    gap: 48px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mist);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 10px 24px;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--ink); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 160px 80px 80px 80px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Syncopate', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.4s forwards;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(72px, 8vw, 120px);
+    font-weight: 300;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 1.2s ease 0.6s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .hero-title span {
+    display: block;
+  }
+
+  .hero-desc {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--mist);
+    max-width: 380px;
+    margin-bottom: 56px;
+    opacity: 0;
+    animation: fadeUp 1.2s ease 0.8s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    opacity: 0;
+    animation: fadeUp 1.2s ease 1s forwards;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--ink);
+    padding: 18px 44px;
+    font-family: 'Syncopate', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold-light);
+    transform: translateX(-101%);
+    transition: transform 0.3s ease;
+  }
+  .btn-primary:hover::after { transform: translateX(0); }
+  .btn-primary span { position: relative; z-index: 1; }
+
+  .btn-ghost {
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    color: var(--mist);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: color 0.3s;
+  }
+  .btn-ghost:hover { color: var(--bone); }
+  .btn-ghost svg { transition: transform 0.3s; }
+  .btn-ghost:hover svg { transform: translateX(4px); }
+
+  /* ── HERO RIGHT (visual) ── */
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-panel {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #1a1608 0%, #0f0e0b 40%, #1c1a14 100%);
+  }
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.6;
+    animation: pulse 6s ease-in-out infinite;
+  }
+  .hero-orb-1 {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(201,168,76,0.25), transparent 70%);
+    top: 10%; right: -10%;
+    animation-delay: 0s;
+  }
+  .hero-orb-2 {
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(139,105,20,0.2), transparent 70%);
+    bottom: 20%; left: 10%;
+    animation-delay: -3s;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+  }
+
+  /* Decorative bottle composition */
+  .bottle-scene {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .bottle-container {
+    position: relative;
+    width: 220px;
+    animation: floatY 5s ease-in-out infinite;
+    opacity: 0;
+    animation: floatReveal 1.5s ease 0.8s forwards, floatY 5s ease-in-out 2.3s infinite;
+  }
+  @keyframes floatReveal {
+    from { opacity: 0; transform: translateY(40px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes floatY {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-18px); }
+  }
+
+  .bottle-svg {
+    width: 100%;
+    filter: drop-shadow(0 40px 80px rgba(201,168,76,0.3));
+  }
+
+  /* floating tags around bottle */
+  .tag {
+    position: absolute;
+    background: rgba(20,20,16,0.85);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 10px 18px;
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    animation: tagReveal 0.8s ease forwards;
+  }
+  .tag-label {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 2px;
+  }
+  .tag-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--bone);
+  }
+  .tag-1 { top: 15%; left: -40%; animation-delay: 1.4s; }
+  .tag-2 { bottom: 25%; right: -35%; animation-delay: 1.7s; }
+  .tag-3 { top: 55%; left: -50%; animation-delay: 2s; }
+  @keyframes tagReveal {
+    from { opacity: 0; transform: translateX(-10px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 48px;
+    left: 80px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--mist);
+    opacity: 0;
+    animation: fadeUp 1s ease 1.5s forwards;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.1); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    overflow: hidden;
+    border-top: 1px solid rgba(201,168,76,0.15);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    padding: 20px 0;
+    background: var(--deep);
+  }
+  .marquee-track {
+    display: flex;
+    gap: 80px;
+    animation: marquee 25s linear infinite;
+    white-space: nowrap;
+    width: max-content;
+  }
+  .marquee-item {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--mist);
+    display: flex;
+    align-items: center;
+    gap: 80px;
+  }
+  .marquee-item::after {
+    content: '◆';
+    font-size: 8px;
+    color: var(--gold);
+    font-style: normal;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── RITUAL SECTION ── */
+  .ritual {
+    padding: 160px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 120px;
+    align-items: center;
+    position: relative;
+  }
+  .ritual::before {
+    content: '01';
+    position: absolute;
+    top: 100px;
+    left: 60px;
+    font-family: 'Syncopate', sans-serif;
+    font-size: 120px;
+    font-weight: 700;
+    color: rgba(201,168,76,0.04);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .section-eyebrow {
+    font-family: 'Syncopate', sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .section-eyebrow::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(44px, 5vw, 68px);
+    font-weight: 300;
+    line-height: 1.05;
+    margin-bottom: 32px;
+  }
+  .section-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .section-body {
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--mist);
+    margin-bottom: 48px;
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 48px;
+  }
+  .stat {
+    border-left: 1px solid rgba(201,168,76,0.3);
+    padding-left: 20px;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 44px;
+    font-weight: 300;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--mist);
+    margin-top: 4px;
+  }
+
+  .ritual-visual {
+    position: relative;
+    aspect-ratio: 4/5;
+  }
+  .ritual-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #1a1912, #0f0e09);
+    border: 1px solid rgba(201,168,76,0.1);
+  }
+  .ritual-circle {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.15);
+  }
+  .rc-1 { inset: 15%; }
+  .rc-2 { inset: 30%; }
+  .rc-3 { inset: 43%; background: radial-gradient(circle, rgba(201,168,76,0.1), transparent); }
+
+  .ritual-center-icon {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+
+  .icon-plant {
+    font-size: 72px;
+    line-height: 1;
+    filter: sepia(1) saturate(2) hue-rotate(10deg);
+    animation: rotateIcon 20s linear infinite;
+  }
+  @keyframes rotateIcon {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .orbit-tag {
+    position: absolute;
+    background: rgba(10,10,8,0.9);
+    border: 1px solid rgba(201,168,76,0.25);
+    padding: 12px 20px;
+    backdrop-filter: blur(8px);
+  }
+  .orbit-tag-label {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 3px;
+  }
+  .orbit-tag-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    color: var(--bone);
+  }
+  .ot-1 { top: 8%; left: -5%; }
+  .ot-2 { bottom: 12%; right: -5%; }
+  .ot-3 { top: 48%; right: -8%; }
+
+  /* ── PRODUCTS ── */
+  .products {
+    padding: 120px 80px;
+    background: var(--deep);
+    position: relative;
+    overflow: hidden;
+  }
+  .products-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 80px;
+  }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .product-card {
+    background: var(--ink);
+    padding: 56px 40px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s ease;
+    cursor: none;
+    group: true;
+  }
+  .product-card:hover { transform: translateY(-8px); }
+  .product-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.05), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .product-card:hover::before { opacity: 1; }
+
+  .product-num {
+    font-family: 'Syncopate', sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 40px;
+  }
+
+  .product-icon-wrap {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 32px;
+    position: relative;
+  }
+
+  .product-icon-bg {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(201,168,76,0.12), rgba(201,168,76,0.03));
+    border: 1px solid rgba(201,168,76,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    transition: all 0.4s;
+  }
+  .product-card:hover .product-icon-bg {
+    background: linear-gradient(135deg, rgba(201,168,76,0.2), rgba(201,168,76,0.06));
+    border-color: rgba(201,168,76,0.5);
+  }
+
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+  .product-desc {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--mist);
+    margin-bottom: 32px;
+  }
+  .product-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    color: var(--gold-light);
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .product-price small {
+    font-size: 12px;
+    color: var(--mist);
+    font-family: 'DM Sans', sans-serif;
+  }
+  .product-arrow {
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(201,168,76,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    color: var(--gold);
+  }
+  .product-card:hover .product-arrow {
+    background: var(--gold);
+    color: var(--ink);
+    border-color: var(--gold);
+  }
+
+  /* ── PROCESS STEPS ── */
+  .process {
+    padding: 160px 80px;
+    position: relative;
+  }
+  .process-header {
+    text-align: center;
+    margin-bottom: 100px;
+  }
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 32px;
+    left: 12.5%;
+    right: 12.5%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(201,168,76,0.4), transparent);
+  }
+
+  .step {
+    padding: 0 32px;
+    text-align: center;
+    position: relative;
+  }
+  .step-dot {
+    width: 64px;
+    height: 64px;
+    border: 1px solid rgba(201,168,76,0.4);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 32px;
+    font-family: 'Syncopate', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold);
+    background: var(--ink);
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s;
+  }
+  .step:hover .step-dot {
+    background: var(--gold);
+    color: var(--ink);
+    border-color: var(--gold);
+    box-shadow: 0 0 40px rgba(201,168,76,0.3);
+  }
+  .step-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    margin-bottom: 12px;
+    font-weight: 300;
+  }
+  .step-body {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--mist);
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials {
+    padding: 120px 80px;
+    background: #0c0c09;
+    position: relative;
+    overflow: hidden;
+  }
+  .testimonials::after {
+    content: '"';
+    position: absolute;
+    top: 40px;
+    right: 80px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 400px;
+    color: rgba(201,168,76,0.03);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .testimonials-header {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+    margin-bottom: 80px;
+    align-items: end;
+  }
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .testi-card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(201,168,76,0.1);
+    padding: 44px 36px;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .testi-card:hover {
+    border-color: rgba(201,168,76,0.3);
+    background: rgba(201,168,76,0.03);
+  }
+  .testi-stars {
+    color: var(--gold);
+    font-size: 14px;
+    letter-spacing: 3px;
+    margin-bottom: 24px;
+  }
+  .testi-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.6;
+    margin-bottom: 32px;
+    color: var(--bone);
+  }
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .testi-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(201,168,76,0.3), rgba(201,168,76,0.05));
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+  .testi-name {
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 2px;
+  }
+  .testi-title-label {
+    font-size: 11px;
+    color: var(--mist);
+  }
+
+  /* ── CTA SECTION ── */
+  .cta-section {
+    padding: 160px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-bg-grad {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(201,168,76,0.06), transparent 60%);
+    pointer-events: none;
+  }
+  .cta-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 6vw, 80px);
+    font-weight: 300;
+    line-height: 1;
+    margin-bottom: 32px;
+  }
+  .cta-title em { font-style: italic; color: var(--gold-light); }
+
+  .cta-form-wrap {
+    position: relative;
+  }
+  .cta-form-inner {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 56px;
+  }
+  .form-row {
+    margin-bottom: 24px;
+  }
+  .form-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 10px;
+  }
+  .form-input {
+    width: 100%;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,168,76,0.15);
+    color: var(--bone);
+    padding: 16px 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s;
+    appearance: none;
+  }
+  .form-input:focus { border-color: var(--gold); }
+  .form-input::placeholder { color: rgba(184,176,162,0.4); }
+
+  .form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .form-submit {
+    width: 100%;
+    padding: 20px;
+    background: var(--gold);
+    border: none;
+    color: var(--ink);
+    font-family: 'Syncopate', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    cursor: none;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .form-submit::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold-light);
+    transform: translateX(-101%);
+    transition: transform 0.3s;
+  }
+  .form-submit:hover::after { transform: translateX(0); }
+  .form-submit span { position: relative; z-index: 1; }
+
+  .form-note {
+    font-size: 11px;
+    color: var(--mist);
+    text-align: center;
+    margin-top: 16px;
+    line-height: 1.6;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding: 60px 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--deep);
+  }
+  .footer-logo {
+    font-family: 'Syncopate', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+  }
+  .footer-copy {
+    font-size: 11px;
+    color: var(--mist);
+    letter-spacing: 0.1em;
+  }
+  .footer-socials {
+    display: flex;
+    gap: 24px;
+  }
+  .footer-social-link {
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(201,168,76,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--mist);
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.3s;
+  }
+  .footer-social-link:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(201,168,76,0.05);
+  }
+
+  /* ── REVEAL ANIMATIONS (Intersection Observer) ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-left {
+    opacity: 0;
+    transform: translateX(-32px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .reveal-right {
+    opacity: 0;
+    transform: translateX(32px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal-right.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .delay-1 { transition-delay: 0.1s !important; }
+  .delay-2 { transition-delay: 0.2s !important; }
+  .delay-3 { transition-delay: 0.3s !important; }
+  .delay-4 { transition-delay: 0.4s !important; }
+  .delay-5 { transition-delay: 0.5s !important; }
+  .delay-6 { transition-delay: 0.6s !important; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    nav { padding: 24px 32px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 140px 40px 60px; }
+    .hero-right { height: 60vw; }
+    .ritual { grid-template-columns: 1fr; gap: 60px; padding: 80px 40px; }
+    .products { padding: 80px 40px; }
+    .products-grid { grid-template-columns: 1fr; gap: 2px; }
+    .process { padding: 80px 40px; }
+    .process-steps { grid-template-columns: repeat(2, 1fr); gap: 48px; }
+    .process-steps::before { display: none; }
+    .testimonials { padding: 80px 40px; }
+    .testimonials-header { grid-template-columns: 1fr; gap: 40px; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .cta-section { grid-template-columns: 1fr; padding: 80px 40px; }
+    footer { flex-direction: column; gap: 24px; padding: 40px 32px; text-align: center; }
+    .scroll-indicator { left: 40px; }
+    .hero-left .hero-actions { flex-direction: column; align-items: flex-start; gap: 24px; }
+  }
+  @media (max-width: 640px) {
+    .hero-title { font-size: 56px; }
+    .stats-row { flex-direction: column; gap: 28px; }
+    .form-row-2 { grid-template-columns: 1fr; }
+    .products-header { flex-direction: column; align-items: flex-start; gap: 24px; }
+    .cta-form-inner { padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">LUMINARY</div>
+  <ul class="nav-links">
+    <li><a href="#ritual">Philosophy</a></li>
+    <li><a href="#products">Collection</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#testimonials">Stories</a></li>
+  </ul>
+  <a href="#cta" class="nav-cta">Begin Ritual</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">New Collection · 2025</p>
+    <h1 class="hero-title">
+      <span>Skin</span>
+      <span>that <em>speaks</em></span>
+      <span>softly.</span>
+    </h1>
+    <p class="hero-desc">Formulated from rare botanical extracts, LUMINARY's collection transforms your daily ritual into an act of pure devotion. Science meets nature, purity meets luxury.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary"><span>Explore Collection</span></a>
+      <a href="#ritual" class="btn-ghost">
+        Our Philosophy
+        <svg width="18" height="10" viewBox="0 0 18 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1 5H17M13 1L17 5L13 9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-bg-panel"></div>
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+
+    <div class="bottle-scene">
+      <div class="bottle-container">
+        <!-- SVG Bottle -->
+        <svg class="bottle-svg" viewBox="0 0 200 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bottleGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#1a1810"/>
+              <stop offset="30%" stop-color="#2a2618"/>
+              <stop offset="70%" stop-color="#1e1c12"/>
+              <stop offset="100%" stop-color="#100f0a"/>
+            </linearGradient>
+            <linearGradient id="capGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#8b6914"/>
+              <stop offset="50%" stop-color="#c9a84c"/>
+              <stop offset="100%" stop-color="#8b6914"/>
+            </linearGradient>
+            <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="rgba(255,255,255,0)" />
+              <stop offset="40%" stop-color="rgba(255,255,255,0.07)" />
+              <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+            </linearGradient>
+            <linearGradient id="labelGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="rgba(201,168,76,0.15)"/>
+              <stop offset="100%" stop-color="rgba(201,168,76,0.05)"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Bottle body -->
+          <path d="M55 90 Q45 100 42 120 L38 290 Q38 310 65 315 L135 315 Q162 310 162 290 L158 120 Q155 100 145 90 Z" fill="url(#bottleGrad)" stroke="rgba(201,168,76,0.2)" stroke-width="0.5"/>
+
+          <!-- Sheen -->
+          <path d="M55 90 Q45 100 42 120 L38 290 Q38 310 65 315 L135 315 Q162 310 162 290 L158 120 Q155 100 145 90 Z" fill="url(#sheen)"/>
+
+          <!-- Neck -->
+          <rect x="72" y="48" width="56" height="44" rx="4" fill="url(#bottleGrad)" stroke="rgba(201,168,76,0.2)" stroke-width="0.5"/>
+
+          <!-- Cap -->
+          <rect x="68" y="22" width="64" height="30" rx="3" fill="url(#capGrad)"/>
+          <rect x="74" y="26" width="52" height="22" rx="2" fill="rgba(255,255,255,0.1)"/>
+
+          <!-- Label area -->
+          <rect x="52" y="140" width="96" height="120" rx="2" fill="url(#labelGrad)" stroke="rgba(201,168,76,0.3)" stroke-width="0.5"/>
+
+          <!-- Label text lines (decorative) -->
+          <text x="100" y="172" text-anchor="middle" font-family="serif" font-size="11" fill="rgba(201,168,76,0.9)" letter-spacing="3">LUMINARY</text>
+          <line x1="65" y1="180" x2="135" y2="180" stroke="rgba(201,168,76,0.3)" stroke-width="0.5"/>
+          <text x="100" y="200" text-anchor="middle" font-family="serif" font-size="7" fill="rgba(184,176,162,0.6)" letter-spacing="2">RENEWAL SERUM</text>
+          <text x="100" y="218" text-anchor="middle" font-family="serif" font-size="18" font-style="italic" fill="rgba(255,248,230,0.8)">No. 12</text>
+          <line x1="65" y1="232" x2="135" y2="232" stroke="rgba(201,168,76,0.3)" stroke-width="0.5"/>
+          <text x="100" y="248" text-anchor="middle" font-family="serif" font-size="7" fill="rgba(184,176,162,0.4)" letter-spacing="1.5">30 ML · PARIS</text>
+
+          <!-- Highlight edge -->
+          <path d="M58 95 Q50 106 48 125 L45 280" stroke="rgba(255,255,255,0.06)" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>
+
+        <!-- Tags -->
+        <div class="tag tag-1">
+          <span class="tag-label">Formula</span>
+          <span class="tag-value">No. 12</span>
+        </div>
+        <div class="tag tag-2">
+          <span class="tag-label">Active</span>
+          <span class="tag-value">97% Natural</span>
+        </div>
+        <div class="tag tag-3">
+          <span class="tag-label">Volume</span>
+          <span class="tag-value">30 ml</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      Scroll
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Botanical Renewal</span>
+    <span class="marquee-item">Cruelty Free</span>
+    <span class="marquee-item">Science–Backed</span>
+    <span class="marquee-item">Sustainably Sourced</span>
+    <span class="marquee-item">Dermatologist Approved</span>
+    <span class="marquee-item">Botanical Renewal</span>
+    <span class="marquee-item">Cruelty Free</span>
+    <span class="marquee-item">Science–Backed</span>
+    <span class="marquee-item">Sustainably Sourced</span>
+    <span class="marquee-item">Dermatologist Approved</span>
+  </div>
+</div>
+
+<!-- RITUAL SECTION -->
+<section class="ritual" id="ritual">
+  <div class="ritual-text">
+    <p class="section-eyebrow reveal">Our Philosophy</p>
+    <h2 class="section-title reveal delay-1">
+      Skin is not<br><em>a canvas.</em><br>It is a story.
+    </h2>
+    <p class="section-body reveal delay-2">
+      We believe beauty is not manufactured — it is cultivated. Every LUMINARY formulation begins in the earth, with botanicals that have been revered for centuries across ancient traditions. Our laboratory brings precision to nature's wisdom.
+    </p>
+    <div class="stats-row reveal delay-3">
+      <div class="stat">
+        <div class="stat-num">97%</div>
+        <div class="stat-label">Natural Origin</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">12+</div>
+        <div class="stat-label">Years R&D</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">40K</div>
+        <div class="stat-label">Happy Rituals</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ritual-visual reveal-right">
+    <div class="ritual-bg"></div>
+    <div class="ritual-circle rc-1"></div>
+    <div class="ritual-circle rc-2"></div>
+    <div class="ritual-circle rc-3"></div>
+    <div class="ritual-center-icon">
+      <div class="icon-plant" style="animation: none;">🌿</div>
+    </div>
+
+    <div class="orbit-tag ot-1">
+      <div class="orbit-tag-label">Key Ingredient</div>
+      <div class="orbit-tag-val">Bakuchiol</div>
+    </div>
+    <div class="orbit-tag ot-2">
+      <div class="orbit-tag-label">Certification</div>
+      <div class="orbit-tag-val">COSMOS Natural</div>
+    </div>
+    <div class="orbit-tag ot-3">
+      <div class="orbit-tag-label">pH</div>
+      <div class="orbit-tag-val">5.5 Balanced</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="products-header">
+    <div>
+      <p class="section-eyebrow reveal">The Collection</p>
+      <h2 class="section-title reveal delay-1">Three <em>rituals.</em><br>One truth.</h2>
+    </div>
+    <a href="#cta" class="btn-ghost reveal delay-2" style="color: var(--mist);">
+      View all products
+      <svg width="18" height="10" viewBox="0 0 18 10" fill="none">
+        <path d="M1 5H17M13 1L17 5L13 9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+    </a>
+  </div>
+
+  <div class="products-grid">
+    <div class="product-card reveal delay-1">
+      <div class="product-num">001</div>
+      <div class="product-icon-wrap">
+        <div class="product-icon-bg">🌸</div>
+      </div>
+      <div class="product-name">Renewal<br>Serum</div>
+      <p class="product-desc">A weightless elixir of Bakuchiol and Hyaluronic Acid that visibly renews in 28 days. The ritual that started it all.</p>
+      <div class="product-price">$148 <small>/ 30 ml</small></div>
+      <div class="product-arrow">→</div>
+    </div>
+
+    <div class="product-card reveal delay-2">
+      <div class="product-num">002</div>
+      <div class="product-icon-wrap">
+        <div class="product-icon-bg">🌙</div>
+      </div>
+      <div class="product-name">Midnight<br>Bloom Mask</div>
+      <p class="product-desc">Sleep in a cloud of Rosehip, Neroli, and Blue Tansy. Wake to luminosity that needs no explanation.</p>
+      <div class="product-price">$112 <small>/ 60 ml</small></div>
+      <div class="product-arrow">→</div>
+    </div>
+
+    <div class="product-card reveal delay-3">
+      <div class="product-num">003</div>
+      <div class="product-icon-wrap">
+        <div class="product-icon-bg">✨</div>
+      </div>
+      <div class="product-name">Golden<br>Eye Elixir</div>
+      <p class="product-desc">Precision-crafted for the most expressive skin. Gold peptides and Caffeine converge with art-like results.</p>
+      <div class="product-price">$98 <small>/ 15 ml</small></div>
+      <div class="product-arrow">→</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="process-header">
+    <p class="section-eyebrow reveal" style="justify-content: center;">How We Create</p>
+    <h2 class="section-title reveal delay-1" style="font-size: clamp(44px,5vw,64px);">The <em>art</em> of formulation.</h2>
+  </div>
+
+  <div class="process-steps">
+    <div class="step reveal delay-1">
+      <div class="step-dot">01</div>
+      <div class="step-title">Wild Harvest</div>
+      <p class="step-body">We source only from certified organic farms and responsible wildcrafters, tracing every botanical to its origin.</p>
+    </div>
+    <div class="step reveal delay-2">
+      <div class="step-dot">02</div>
+      <div class="step-title">Cold Extraction</div>
+      <p class="step-body">Low-temperature extraction preserves the full potency of active compounds, locking in what nature intended.</p>
+    </div>
+    <div class="step reveal delay-3">
+      <div class="step-dot">03</div>
+      <div class="step-title">Clinical Testing</div>
+      <p class="step-body">Each formula undergoes dermatologist-supervised clinical trials to validate safety and efficacy claims.</p>
+    </div>
+    <div class="step reveal delay-4">
+      <div class="step-dot">04</div>
+      <div class="step-title">Ritual Ready</div>
+      <p class="step-body">Bottled in recyclable glass, sealed in minimalist packaging designed to look as beautiful as it performs.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="testimonials-header">
+    <div>
+      <p class="section-eyebrow reveal">Real Stories</p>
+      <h2 class="section-title reveal delay-1">What <em>they</em> say.</h2>
+    </div>
+    <p class="section-body reveal delay-2" style="margin-bottom: 0; font-size: 16px;">
+      Over 40,000 people have made LUMINARY part of their daily ritual. These are their words — unedited, unfiltered, unglamourized.
+    </p>
+  </div>
+
+  <div class="testi-grid">
+    <div class="testi-card reveal delay-1">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"My skin hasn't looked this alive since my twenties. The Renewal Serum is genuinely extraordinary."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">M</div>
+        <div>
+          <div class="testi-name">Margot de Villiers</div>
+          <div class="testi-title-label">Paris, France</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal delay-2">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"I've tried hundreds of serums. Nothing compares. There's a reason this has a three-month waitlist."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">S</div>
+        <div>
+          <div class="testi-name">Sophia Tanaka</div>
+          <div class="testi-title-label">Skincare Editor, Tokyo</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal delay-3">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"The Midnight Mask changed how I sleep. I wake up glowing. It's become sacred to my routine."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">A</div>
+        <div>
+          <div class="testi-name">Amara Osei</div>
+          <div class="testi-title-label">Lagos, Nigeria</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <div class="cta-bg-grad"></div>
+
+  <div class="cta-text">
+    <p class="section-eyebrow reveal">Begin Your Ritual</p>
+    <h2 class="cta-title reveal delay-1">
+      Your skin<br>deserves<br><em>this.</em>
+    </h2>
+    <p class="section-body reveal delay-2" style="max-width: 380px;">
+      Join the ritual. Receive a curated welcome kit, complimentary sample of the Renewal Serum, and early access to new collections.
+    </p>
+    <div class="stats-row reveal delay-3" style="margin-top: 0;">
+      <div class="stat">
+        <div class="stat-num">Free</div>
+        <div class="stat-label">Shipping over $80</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">30-day</div>
+        <div class="stat-label">Ritual guarantee</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-form-wrap reveal-right">
+    <div class="cta-form-inner">
+      <div class="form-row-2">
+        <div>
+          <label class="form-label">First Name</label>
+          <input type="text" class="form-input" placeholder="Margot">
+        </div>
+        <div>
+          <label class="form-label">Last Name</label>
+          <input type="text" class="form-input" placeholder="Laurent">
+        </div>
+      </div>
+      <div class="form-row">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-input" placeholder="you@example.com">
+      </div>
+      <div class="form-row">
+        <label class="form-label">Skin Type</label>
+        <select class="form-input">
+          <option value="" disabled selected>Select your skin type</option>
+          <option>Normal</option>
+          <option>Dry</option>
+          <option>Oily</option>
+          <option>Combination</option>
+          <option>Sensitive</option>
+        </select>
+      </div>
+      <button class="form-submit"><span>Begin My Ritual →</span></button>
+      <p class="form-note">No spam, ever. Unsubscribe at any time. We respect your ritual as much as you do.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">LUMINARY</div>
+  <div class="footer-copy">© 2025 LUMINARY. All rights reserved. Crafted with intention.</div>
+  <div class="footer-socials">
+    <a class="footer-social-link" href="#">in</a>
+    <a class="footer-social-link" href="#">ig</a>
+    <a class="footer-social-link" href="#">tw</a>
+  </div>
+</footer>
+
+<script>
+  // ── CUSTOM CURSOR
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    cursor.style.left = mouseX + 'px';
+    cursor.style.top = mouseY + 'px';
+  });
+
+  function animateRing() {
+    ringX += (mouseX - ringX) * 0.12;
+    ringY += (mouseY - ringY) * 0.12;
+    ring.style.left = ringX + 'px';
+    ring.style.top = ringY + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button, .product-card, .testi-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '18px';
+      cursor.style.height = '18px';
+      ring.style.width = '56px';
+      ring.style.height = '56px';
+      ring.style.borderColor = 'rgba(201,168,76,0.8)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '10px';
+      cursor.style.height = '10px';
+      ring.style.width = '36px';
+      ring.style.height = '36px';
+      ring.style.borderColor = 'rgba(201,168,76,0.5)';
+    });
+  });
+
+  // ── INTERSECTION OBSERVER REVEALS
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  revealEls.forEach(el => observer.observe(el));
+
+  // ── SMOOTH SCROLL
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // ── NAV SHRINK ON SCROLL
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 80) {
+      nav.style.background = 'rgba(10,10,8,0.96)';
+      nav.style.backdropFilter = 'blur(12px)';
+      nav.style.padding = '16px 60px';
+    } else {
+      nav.style.background = 'linear-gradient(to bottom, rgba(10,10,8,0.95), transparent)';
+      nav.style.backdropFilter = 'none';
+      nav.style.padding = '28px 60px';
+    }
+  });
+
+  // ── COUNTER ANIMATION
+  function animateCounter(el, target, suffix = '') {
+    let start = 0;
+    const duration = 1800;
+    const startTime = performance.now();
+    function update(now) {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(eased * target) + suffix;
+      if (progress < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  }
+
+  const statsObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const nums = e.target.querySelectorAll('.stat-num');
+        nums.forEach(n => {
+          const text = n.textContent;
+          if (text.includes('%')) animateCounter(n, parseInt(text), '%');
+          else if (text.includes('+')) animateCounter(n, parseInt(text), '+');
+          else if (text.includes('K')) animateCounter(n, parseInt(text), 'K');
+        });
+        statsObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('.stats-row').forEach(el => statsObserver.observe(el));
+</script>
+</body>
+</html>
